@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "structures"
+version = "0.1.0"
+description = "Python object-oriented implementations of popular data structures and examples of their application."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "pre-commit",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/structures"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = [
+    "test_array_list",
+    "test_avl_tree",
+    "test_binary_max_heap",
+    "test_binary_min_heap",
+    "test_binary_tree",
+    "test_bracket_rule_validation",
+    "test_children_tree",
+    "test_comparable_stack",
+    "test_custom_parallel_packet_processor",
+    "test_disjoint_set",
+    "test_disjoint_set_with_max_sum",
+    "test_faster_binary_min_heap",
+    "test_faster_custom_parallel_packet_processor",
+    "test_hash_table",
+    "test_int_key",
+    "test_limited_queue",
+    "test_min_max_stack",
+    "test_packet_processor",
+    "test_parents_tree",
+    "test_polynomial_hashing",
+    "test_queue",
+    "test_queue_with_max_value",
+    "test_rolling_hashing",
+    "test_search_string",
+    "test_stack",
+    "test_stack_based_queue_with_max_value",
+    "test_stack_with_max_value",
+    "test_standard_parallel_packet_processor",
+    "test_string_key",
+    "test_ternary_max_heap",
+    "test_ternary_min_heap",
+    "test_tree_node",
+]
+disallow_untyped_defs = false
