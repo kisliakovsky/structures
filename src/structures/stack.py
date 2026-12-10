@@ -76,9 +76,10 @@ class StackWithMaxValue(AbstractStack[int]):
         return self.__stack.peek()
 
     def maximum(self) -> int | None:
-        if self.__maximums.is_empty():
-            return None
-        return self.__maximums.peek()
+        maximum = None
+        if not self.__maximums.is_empty():
+            maximum = self.__maximums.peek()
+        return maximum
 
     def is_empty(self) -> bool:
         return self.__stack.is_empty()

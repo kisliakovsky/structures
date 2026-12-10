@@ -123,9 +123,10 @@ class QueueWithMaxValue(AbstractQueueWithMaxValue):
         return item
 
     def maximum(self) -> int | None:
-        if self.__maximums.is_empty():
-            return None
-        return self.__maximums.peek()
+        maximum = None
+        if not self.__maximums.is_empty():
+            maximum = self.__maximums.peek()
+        return maximum
 
     def peek(self) -> int:
         return self.__queue.peek()
