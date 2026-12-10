@@ -41,6 +41,7 @@ class TestQueueWithMaxValue(TestCase):
 
     def test_maximum(self):
         queue = QueueWithMaxValue()
+        self.assertIsNone(queue.maximum())
         queue.enqueue(2)
         self.assertEqual(2, queue.maximum())
         queue.enqueue(7)
@@ -71,3 +72,5 @@ class TestQueueWithMaxValue(TestCase):
         self.assertEqual(6, queue.maximum())
         queue.dequeue()
         self.assertEqual(2, queue.maximum())
+        queue.dequeue()
+        self.assertIsNone(queue.maximum())
