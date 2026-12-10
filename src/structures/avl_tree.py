@@ -365,11 +365,16 @@ class AvlTree[Value: _SupportsRichComparison]:
         return self.__is_balanced(self.__root)
 
     def __is_balanced(self, node: AvlTreeNode[Value] | None) -> bool:
-        if node is None:
-            return True
-        if abs(node.balance_factor()) > 1:
-            return False
-        return self.__is_balanced(node.left_child()) and self.__is_balanced(node.right_child())
+        balanced = True
+        if node is not None:
+            if abs(node.balance_factor()) > 1:
+                balanced = False
+            else:
+                balanced = (
+                    self.__is_balanced(node.left_child())
+                    and self.__is_balanced(node.right_child())
+                )
+        return balanced
 
     def walk_in_order(self) -> list[Value]:
         values: list[Value] = []
