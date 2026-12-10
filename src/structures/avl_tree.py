@@ -134,6 +134,9 @@ class AvlTreeNode[Value: _SupportsRichComparison]:
     def parent(self) -> 'AvlTreeNode[Value] | None':
         return self.__parent
 
+    def clear_parent(self) -> None:
+        self.__parent = None
+
     def put_value(self, values: list[Value]) -> None:
         values.append(self.__value)
 
@@ -182,21 +185,7 @@ class AvlTree[Value: _SupportsRichComparison]:
                 node.bind_right_child(new_node)
             else:
                 node.bind_left_child(new_node)
-            self.__recalculate_heights(node)
-            if node.has_parent():
-                parent = node.parent()
-                assert parent is not None
-                balance_factor = parent.balance_factor()
-                if balance_factor > 1:
-                    if new_node < node:
-                        self.__rotate_right(parent)
-                    else:
-                        self.__rotate_left_and_right(parent)
-                elif balance_factor < -1:
-                    if new_node > node:
-                        self.__rotate_left(parent)
-                    else:
-                        self.__rotate_right_and_left(parent)
+            self.__rebalance_up(node)
         else:
             self.__root = new_node
         self.__size += 1
@@ -254,7 +243,7 @@ class AvlTree[Value: _SupportsRichComparison]:
                 parent.unbind_left_child()
             else:
                 parent.unbind_right_child()
-            self.__recalculate_heights(parent)
+            self.__rebalance_up(parent)
         else:
             self.__root = None
 
@@ -266,9 +255,36 @@ class AvlTree[Value: _SupportsRichComparison]:
                 parent.bind_left_child(child)
             else:
                 parent.bind_right_child(child)
-            self.__recalculate_heights(parent)
+            self.__rebalance_up(parent)
         else:
+            if node.has_left_child() and node.left_child() == child:
+                node.unbind_left_child()
+            else:
+                node.unbind_right_child()
             self.__root = child
+            self.__rebalance_up(child)
+
+    def __rebalance_up(self, node: AvlTreeNode[Value] | None) -> None:
+        current = node
+        while current is not None:
+            current.recalculate_height()
+            parent = current.parent()
+            balance_factor = current.balance_factor()
+            if balance_factor > 1:
+                left = current.left_child()
+                assert left is not None
+                if left.balance_factor() < 0:
+                    self.__rotate_left_and_right(current)
+                else:
+                    self.__rotate_right(current)
+            elif balance_factor < -1:
+                right = current.right_child()
+                assert right is not None
+                if right.balance_factor() > 0:
+                    self.__rotate_right_and_left(current)
+                else:
+                    self.__rotate_left(current)
+            current = parent
 
     def __rotate_left_and_right(self, z: AvlTreeNode[Value]) -> None:
         if z.has_left_child():
@@ -305,6 +321,7 @@ class AvlTree[Value: _SupportsRichComparison]:
                     p.bind_right_child(y)
                 self.__recalculate_heights(p)
             else:
+                y.clear_parent()
                 self.__root = y
             y.bind_left_child(x)
             self.__recalculate_heights(y)
@@ -330,6 +347,7 @@ class AvlTree[Value: _SupportsRichComparison]:
                     p.bind_right_child(x)
                 self.__recalculate_heights(p)
             else:
+                x.clear_parent()
                 self.__root = x
             x.bind_right_child(y)
             self.__recalculate_heights(x)
@@ -342,6 +360,16 @@ class AvlTree[Value: _SupportsRichComparison]:
             assert parent is not None
             node = parent
         node.recalculate_height()
+
+    def is_balanced(self) -> bool:
+        return self.__is_balanced(self.__root)
+
+    def __is_balanced(self, node: AvlTreeNode[Value] | None) -> bool:
+        if node is None:
+            return True
+        if abs(node.balance_factor()) > 1:
+            return False
+        return self.__is_balanced(node.left_child()) and self.__is_balanced(node.right_child())
 
     def walk_in_order(self) -> list[Value]:
         values: list[Value] = []
