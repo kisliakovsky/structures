@@ -108,7 +108,7 @@ class HashTable[GenericKey: Key, Value](AbstractHashTable[GenericKey, Value]):
         for entry_key, entry_value in bucket:
             if entry_key == key:
                 value = entry_value
-            break
+                break
         return value
 
     def __delitem__(self, key: GenericKey) -> None:
