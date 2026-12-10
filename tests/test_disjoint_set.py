@@ -58,3 +58,15 @@ class TestDisjointSet(TestCase):
             ('I', 1),
             ('J', 0)
         ], disjoint_set.as_list())
+
+    def test_union_by_rank_keeps_higher_rank_root(self):
+        disjoint_set: DisjointSet[str] = DisjointSet(4)
+        for i in range(4):
+            disjoint_set.make_set(i, chr(ord('A') + i))
+        disjoint_set.union(0, 1)
+        self.assertEqual(0, disjoint_set.find(1))
+        disjoint_set.union(0, 2)
+        self.assertEqual(0, disjoint_set.find(2))
+        disjoint_set.union(3, 0)
+        self.assertEqual(0, disjoint_set.find(3))
+        self.assertEqual(0, disjoint_set.find(0))

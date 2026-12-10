@@ -72,3 +72,13 @@ class TestDisjointSet(TestCase):
         self.assertEqual(10, disjoint_set.max_sum())
         disjoint_set.union(3, 2)
         self.assertEqual(11, disjoint_set.max_sum())
+
+    def test_max_sum_follows_actual_root_after_union(self):
+        disjoint_set = DisjointSetWithMaxSum(3)
+        disjoint_set.make_set(0, 1)
+        disjoint_set.make_set(1, 1)
+        disjoint_set.make_set(2, 10)
+        disjoint_set.union(0, 1)
+        disjoint_set.union(2, 0)
+        self.assertEqual(12, disjoint_set.max_sum())
+        self.assertEqual(disjoint_set.find(0), disjoint_set.find(2))

@@ -65,11 +65,12 @@ class DisjointSet[Value](AbstractDisjointSet[Value]):
         j_rank = self.__ranks[j_root]
         assert i_rank is not None and j_rank is not None
         if i_rank > j_rank:
+            self.__parents[j_root] = i_root
+        elif i_rank < j_rank:
             self.__parents[i_root] = j_root
         else:
             self.__parents[j_root] = i_root
-            if i_rank == j_rank:
-                self.__ranks[j_root] = j_rank + 1
+            self.__ranks[i_root] = i_rank + 1
 
     def as_list(self) -> list[tuple[Value, int]]:
         return self.__as_list()
@@ -115,19 +116,21 @@ class DisjointSetWithMaxSum(AbstractDisjointSet[int]):
                 i_value = self.__values[i_root]
                 j_value = self.__values[j_root]
                 assert i_value is not None and j_value is not None
-                self.__values[i_root] = i_value + j_value
-                self.__values[j_root] = 0
+                total = i_value + j_value
+                self.__disjoint_set.union(i, j)
+                new_root = self.__disjoint_set.find(i_root)
+                old_root = j_root if new_root == i_root else i_root
+                self.__values[new_root] = total
+                self.__values[old_root] = 0
                 max_root = self.__max_root
                 assert max_root is not None
-                if max_root == j_root:
-                    self.__max_root = i_root
-                elif max_root != i_root:
+                if max_root == old_root:
+                    self.__max_root = new_root
+                elif max_root != new_root:
                     max_value = self.__values[max_root]
-                    i_root_value = self.__values[i_root]
-                    assert max_value is not None and i_root_value is not None
-                    if max_value < i_root_value:
-                        self.__max_root = i_root
-                self.__disjoint_set.union(i, j)
+                    assert max_value is not None
+                    if max_value < total:
+                        self.__max_root = new_root
 
     def max_sum(self) -> int | None:
         max_root = self.__max_root
