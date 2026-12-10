@@ -104,12 +104,10 @@ class HashTable[GenericKey: Key, Value](AbstractHashTable[GenericKey, Value]):
 
     def get(self, key: GenericKey) -> Value | None:
         bucket = self.__bucket(key)
-        value = None
         for entry_key, entry_value in bucket:
             if entry_key == key:
-                value = entry_value
-            break
-        return value
+                return entry_value
+        return None
 
     def __delitem__(self, key: GenericKey) -> None:
         bucket = self.__bucket(key)
