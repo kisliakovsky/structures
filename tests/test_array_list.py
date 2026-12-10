@@ -5,6 +5,20 @@ from structures.array_list import ArrayList
 
 class TestArrayList(TestCase):
 
+    def test_rejects_non_positive_size(self):
+        with self.assertRaises(ValueError):
+            ArrayList[int](
+                size=0,
+                realloc_coeff=2,
+                potential_formula=lambda num_of_occupied_cells, num_of_cells: 2 * num_of_occupied_cells - num_of_cells
+            )
+        with self.assertRaises(ValueError):
+            ArrayList[int](
+                size=-1,
+                realloc_coeff=2,
+                potential_formula=lambda num_of_occupied_cells, num_of_cells: 2 * num_of_occupied_cells - num_of_cells
+            )
+
     def test_append(self):
         array_list = ArrayList[int](
             size=10,

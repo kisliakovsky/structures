@@ -7,8 +7,8 @@ class ArrayList[Item]:
     def __init__(
         self, size: int, realloc_coeff: int, potential_formula: Callable[[int, int], int]
     ) -> None:
-        if size < 0:
-            raise ValueError('n must be positive')
+        if size < 1:
+            raise ValueError('size must be positive')
         self.__initial_size = size
         self.__realloc_coeff = realloc_coeff
         self.__index = -1
