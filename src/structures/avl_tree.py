@@ -60,17 +60,23 @@ class AvlTreeNode[Value: _SupportsRichComparison]:
     def __is_leaf(self) -> bool:
         return not (self.__has_left_child() or self.__has_right_child())
 
-    def has_left_child(self) -> bool:
-        return self.__has_left_child()
+    def has_left_child(self, child: 'AvlTreeNode[Value] | None' = None) -> bool:
+        result = self.__left_child is not None
+        if child is not None:
+            result = self.__left_child is child
+        return result
 
     def __has_left_child(self) -> bool:
-        return self.__left_child is not None
+        return self.has_left_child()
 
-    def has_right_child(self) -> bool:
-        return self.__has_right_child()
+    def has_right_child(self, child: 'AvlTreeNode[Value] | None' = None) -> bool:
+        result = self.__right_child is not None
+        if child is not None:
+            result = self.__right_child is child
+        return result
 
     def __has_right_child(self) -> bool:
-        return self.__right_child is not None
+        return self.has_right_child()
 
     def has_parent(self) -> bool:
         return self.__has_parent()
@@ -239,7 +245,7 @@ class AvlTree[Value: _SupportsRichComparison]:
         if leaf.has_parent():
             parent = leaf.parent()
             assert parent is not None
-            if parent.has_left_child() and parent.left_child() == leaf:
+            if parent.has_left_child(leaf):
                 parent.unbind_left_child()
             else:
                 parent.unbind_right_child()
@@ -251,13 +257,13 @@ class AvlTree[Value: _SupportsRichComparison]:
         if node.has_parent():
             parent = node.parent()
             assert parent is not None
-            if parent.has_left_child() and parent.left_child() == node:
+            if parent.has_left_child(node):
                 parent.bind_left_child(child)
             else:
                 parent.bind_right_child(child)
             self.__rebalance_up(parent)
         else:
-            if node.has_left_child() and node.left_child() == child:
+            if node.has_left_child(child):
                 node.unbind_left_child()
             else:
                 node.unbind_right_child()
@@ -315,7 +321,7 @@ class AvlTree[Value: _SupportsRichComparison]:
             if x.has_parent():
                 p = x.parent()
                 assert p is not None
-                if p.has_left_child() and p.left_child() == x:
+                if p.has_left_child(x):
                     p.bind_left_child(y)
                 else:
                     p.bind_right_child(y)
@@ -341,7 +347,7 @@ class AvlTree[Value: _SupportsRichComparison]:
             if y.has_parent():
                 p = y.parent()
                 assert p is not None
-                if p.has_left_child() and p.left_child() == y:
+                if p.has_left_child(y):
                     p.bind_left_child(x)
                 else:
                     p.bind_right_child(x)
