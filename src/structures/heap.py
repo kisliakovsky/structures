@@ -101,7 +101,7 @@ class Unit[GenericKey: Key](HeapNode[GenericKey, GenericKey]):
         return self.__key
 
     def copy(self, key: GenericKey) -> Unit[GenericKey]:
-        return Unit(self.__key)
+        return Unit(key)
 
     def __eq__(self, other: object) -> bool:
         return self.__key == other.__key if isinstance(other, Unit) else False

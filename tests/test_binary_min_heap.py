@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from structures.heap import Entry, Heap, MinIntKey
+from structures.heap import Entry, Heap, MinIntKey, Unit
 
 
 class TestBinaryMinHeap(TestCase):
@@ -141,3 +141,13 @@ class TestBinaryMinHeap(TestCase):
         self.assertTrue(heap.is_empty())
         heap.push(Entry(MinIntKey(14), 'A'))
         self.assertFalse(heap.is_empty())
+
+    def test_unit_change_key(self):
+        heap = Heap[MinIntKey, MinIntKey](2, [
+            Unit(MinIntKey(3)),
+            Unit(MinIntKey(1)),
+            Unit(MinIntKey(2)),
+        ])
+        self.assertEqual(Unit(MinIntKey(1)), heap.peek())
+        heap.change_key(2, MinIntKey(0))
+        self.assertEqual(Unit(MinIntKey(0)), heap.peek())
