@@ -42,3 +42,19 @@ class TestAvlTree(TestCase):
         tree.add(9)
         tree.delete(13)
         self.assertEqual([8, 9, 11, 21, 33, 53, 61], tree.walk_in_order())
+
+    def test_sorted_insert_stays_balanced(self):
+        tree = AvlTree[int]()
+        for value in range(1, 16):
+            tree.add(value)
+        self.assertEqual(list(range(1, 16)), tree.walk_in_order())
+        self.assertTrue(tree.is_balanced())
+
+    def test_delete_keeps_balance(self):
+        tree = AvlTree[int]()
+        for value in [10, 5, 15, 3, 7, 12, 20, 1]:
+            tree.add(value)
+        for value in [20, 15, 12]:
+            tree.delete(value)
+        self.assertEqual([1, 3, 5, 7, 10], tree.walk_in_order())
+        self.assertTrue(tree.is_balanced())
